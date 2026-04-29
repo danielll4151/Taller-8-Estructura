@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Listas Enlazadas – CRUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header>
+  <h1>&#x1F517; Listas Enlazadas</h1>
+  <p class="subtitle">Estructuras de Datos · CRUD Interactivo</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" onclick="switchList('simple')">Simple</button>
+  <button class="tab" onclick="switchList('doble')">Doble</button>
+  <button class="tab" onclick="switchList('circular')">Circular</button>
+  <button class="tab" onclick="switchList('doblecircular')">Doble Circular</button>
+</nav>
+
+<main>
+  <section class="controls">
+    <div class="input-group">
+      <input type="text" id="inputValor" placeholder="Valor del nodo" />
+      <input type="number" id="inputPos" placeholder="Posición (opcional)" min="0"/>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-add" onclick="insertar()">&#x2795; Insertar</button>
+      <button class="btn btn-del" onclick="eliminar()">&#x2796; Eliminar</button>
+      <button class="btn btn-search" onclick="buscar()">&#x1F50D; Buscar</button>
+      <button class="btn btn-update" onclick="actualizar()">&#x270F;&#xFE0F; Actualizar</button>
+      <button class="btn btn-clear" onclick="limpiar()">&#x1F5D1;&#xFE0F; Limpiar</button>
+    </div>
+  </section>
+
+  <section class="info-bar">
+    <span id="listaNombre">Lista Simple</span>
+    <span id="contador">Nodos: 0</span>
+  </section>
+
+  <section class="canvas-area">
+    <div id="visualizacion"></div>
+  </section>
+
+  <section class="log-area">
+    <h3>&#x1F4CB; Registro de operaciones</h3>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script src="listas.js"></script>
+</body>
+</html>

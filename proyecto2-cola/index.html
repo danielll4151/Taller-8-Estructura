@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cola FIFO – CRUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge">FIFO</div>
+    <div>
+      <h1>Cola FIFO</h1>
+      <p class="subtitle">First In · First Out</p>
+    </div>
+  </div>
+  <div class="header-desc">
+    El primer elemento en entrar es el primero en salir.
+    <strong>Frente</strong> = salida &nbsp;|&nbsp; <strong>Rear</strong> = entrada
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>&#x2699;&#xFE0F; Operaciones</h2>
+
+    <div class="op-grid">
+
+      <!-- ENCOLAR -->
+      <div class="op-card">
+        <h3>Encolar</h3>
+        <p class="op-desc">Agrega un elemento al final (rear) de la cola.</p>
+        <div class="input-row">
+          <input type="text" id="enqInput" placeholder="Valor a encolar"/>
+          <button class="btn btn-enq" onclick="encolar()">Encolar ▶</button>
+        </div>
+      </div>
+
+      <!-- DESENCOLAR -->
+      <div class="op-card">
+        <h3>Desencolar</h3>
+        <p class="op-desc">Extrae el elemento del frente (front) de la cola.</p>
+        <button class="btn btn-deq" onclick="desencolar()">◀ Desencolar</button>
+      </div>
+
+      <!-- PEEK -->
+      <div class="op-card">
+        <h3>Ver Frente (Peek)</h3>
+        <p class="op-desc">Muestra el elemento del frente sin eliminarlo.</p>
+        <button class="btn btn-peek" onclick="peek()">&#x1F441;&#xFE0F; Peek</button>
+      </div>
+
+      <!-- BUSCAR -->
+      <div class="op-card">
+        <h3>Buscar</h3>
+        <p class="op-desc">Busca un valor dentro de la cola.</p>
+        <div class="input-row">
+          <input type="text" id="searchInput" placeholder="Valor a buscar"/>
+          <button class="btn btn-search" onclick="buscar()">&#x1F50D;</button>
+        </div>
+      </div>
+
+      <!-- ACTUALIZAR -->
+      <div class="op-card">
+        <h3>Actualizar</h3>
+        <p class="op-desc">Modifica un valor existente en la cola.</p>
+        <div class="input-row">
+          <input type="text" id="oldVal" placeholder="Valor viejo"/>
+          <input type="text" id="newVal" placeholder="Valor nuevo"/>
+          <button class="btn btn-upd" onclick="actualizar()">&#x270F;&#xFE0F;</button>
+        </div>
+      </div>
+
+      <!-- VACIAR -->
+      <div class="op-card">
+        <h3>Vaciar Cola</h3>
+        <p class="op-desc">Elimina todos los elementos de la cola.</p>
+        <button class="btn btn-clear" onclick="vaciar()">&#x1F5D1;&#xFE0F; Vaciar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat"><span class="stat-label">Tamaño</span><span id="statSize" class="stat-val">0</span></div>
+    <div class="stat"><span class="stat-label">Frente</span><span id="statFront" class="stat-val">—</span></div>
+    <div class="stat"><span class="stat-label">Rear</span><span id="statRear"  class="stat-val">—</span></div>
+    <div class="stat"><span class="stat-label">¿Vacía?</span><span id="statEmpty" class="stat-val">Sí</span></div>
+  </section>
+
+  <section class="visual-section">
+    <div class="label-bar">
+      <span class="lbl lbl-front">◀ FRENTE (salida)</span>
+      <span class="lbl lbl-rear">REAR (entrada) ▶</span>
+    </div>
+    <div id="colaVisual" class="cola-visual">
+      <div class="empty-q">[ Cola vacía ]</div>
+    </div>
+  </section>
+
+  <section class="log-section">
+    <h3>&#x1F4CB; Historial</h3>
+    <div id="logCola"></div>
+  </section>
+</main>
+
+<script src="cola.js"></script>
+</body>
+</html>

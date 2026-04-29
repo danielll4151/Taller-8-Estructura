@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pila LIFO – CRUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="badge-lifo">LIFO</div>
+    <div class="header-titles">
+      <h1>Pila LIFO</h1>
+      <p class="subtitle">Last In · First Out</p>
+    </div>
+  </div>
+  <p class="header-rule">
+    El último elemento en entrar es el primero en salir.
+    Todas las operaciones ocurren en el <strong>tope</strong> de la pila.
+  </p>
+</header>
+
+<main>
+  <div class="layout">
+
+    <!-- COLUMNA IZQUIERDA: controles -->
+    <aside class="controls-col">
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x2B06;</div>
+        <h3>Push (Apilar)</h3>
+        <p>Agrega un elemento al tope de la pila.</p>
+        <input type="text" id="pushInput" placeholder="Valor a apilar"/>
+        <button class="btn btn-push" onclick="apilar()">Push ↑</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x2B07;</div>
+        <h3>Pop (Desapilar)</h3>
+        <p>Extrae el elemento del tope de la pila.</p>
+        <button class="btn btn-pop" onclick="desapilar()">Pop ↓</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x1F441;</div>
+        <h3>Peek (Ver Tope)</h3>
+        <p>Muestra el tope sin extraerlo.</p>
+        <button class="btn btn-peek" onclick="peek()">Peek</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x1F50D;</div>
+        <h3>Buscar</h3>
+        <p>Busca un valor en la pila.</p>
+        <input type="text" id="searchInput" placeholder="Valor"/>
+        <button class="btn btn-search" onclick="buscar()">Buscar</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x270F;&#xFE0F;</div>
+        <h3>Actualizar</h3>
+        <p>Modifica un valor de la pila.</p>
+        <input type="text" id="oldVal" placeholder="Valor viejo"/>
+        <input type="text" id="newVal" placeholder="Valor nuevo"/>
+        <button class="btn btn-update" onclick="actualizar()">Actualizar</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-icon">&#x1F4A5;</div>
+        <h3>Vaciar Pila</h3>
+        <p>Elimina todos los elementos.</p>
+        <button class="btn btn-clear" onclick="vaciar()">Vaciar</button>
+      </div>
+
+    </aside>
+
+    <!-- COLUMNA DERECHA: visualización -->
+    <section class="stack-col">
+
+      <div class="stats-row">
+        <div class="stat-box"><span class="s-lbl">Altura</span><span id="sHeight" class="s-val">0</span></div>
+        <div class="stat-box"><span class="s-lbl">Tope</span><span id="sTop" class="s-val">—</span></div>
+        <div class="stat-box"><span class="s-lbl">¿Vacía?</span><span id="sEmpty" class="s-val">Sí</span></div>
+      </div>
+
+      <div class="stack-container">
+        <div class="tope-label">↓ TOPE</div>
+        <div id="pilaVisual" class="pila-visual">
+          <div class="empty-stack">[ Pila vacía ]</div>
+        </div>
+        <div class="base-label">▬ BASE</div>
+      </div>
+
+      <section class="log-box">
+        <h3>&#x1F4CB; Historial</h3>
+        <div id="logPila"></div>
+      </section>
+
+    </section>
+  </div>
+</main>
+
+<script src="pila.js"></script>
+</body>
+</html>
